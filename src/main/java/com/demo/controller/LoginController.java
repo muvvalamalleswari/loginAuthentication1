@@ -1,4 +1,3 @@
-
 package com.demo.controller;
 
 import com.demo.dto.LoginDTO;
@@ -13,15 +12,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class LoginController {
 
-    private final LoginService loginService;
+	private final LoginService loginService;
 
-    public LoginController(LoginService loginService) {
-        this.loginService = loginService;
-        // hbhfg
-    }
+	public LoginController(LoginService loginService) {
+		this.loginService = loginService;
+	}
 
-    @PostMapping("/login")
-    public String login(@RequestBody LoginDTO loginDTO) {
-        return loginService.login(loginDTO);
-    }
+	@PostMapping("/login")
+	public String login(@RequestBody LoginDTO loginDTO) {
+		return loginService.login(loginDTO);
+	}
 }

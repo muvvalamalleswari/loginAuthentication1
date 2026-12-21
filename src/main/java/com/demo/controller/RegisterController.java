@@ -1,9 +1,7 @@
 
-
-
-
-
 package com.demo.controller;
+
+import java.util.Map;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -20,9 +18,20 @@ public class RegisterController {
         this.registerService = registerService;
     }
 
-    @PostMapping("/register")
-    public String register(@RequestBody RegisterDTO dto) {
+    // Send OTP
+    @PostMapping("/register/send-otp")
+    public String sendOtp(@RequestBody RegisterDTO dto) {
+        return registerService.sendOtp(dto);
+    }
 
-        return registerService.register(dto);
+    // Verify OTP and register
+    @PostMapping("/register/verify-otp")
+    public String verifyOtp(@RequestBody Map<String, String> request) {
+
+        String email = request.get("email");
+        String otp = request.get("otp");
+
+        return registerService.verifyOtp(email, otp);
     }
 }
+

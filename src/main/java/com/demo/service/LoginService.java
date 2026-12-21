@@ -1,4 +1,3 @@
-
 package com.demo.service;
 
 import java.util.Optional;
@@ -13,35 +12,30 @@ import com.demo.repository.UserRepository;
 @Service
 public class LoginService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
 
-    public LoginService(UserRepository userRepository,
-                        PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
+	public LoginService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+		this.userRepository = userRepository;
+		this.passwordEncoder = passwordEncoder;
+	}
 
-    public String login(LoginDTO loginDTO) {
+	public String login(LoginDTO loginDTO) {
 
-        Optional<User> userOptional =
-                userRepository.findByEmail(loginDTO.getEmail());
+		Optional<User> userOptional = userRepository.findByEmail(loginDTO.getEmail());
 
-        if (userOptional.isEmpty()) {
-            return "Invalid email or password";
-        }
+		if (userOptional.isEmpty()) {
+			return "Invalid email or password";
+		}
 
-        User user = userOptional.get();
+		User user = userOptional.get();
 
-        boolean passwordMatch =
-                passwordEncoder.matches(
-                        loginDTO.getPassword(),
-                        user.getPassword());
+		boolean passwordMatch = passwordEncoder.matches(loginDTO.getPassword(), user.getPassword());
 
-        if (!passwordMatch) {
-            return "Invalid email or password";
-        }
+		if (!passwordMatch) {
+			return "Invalid email or password";
+		}
 
-        return "Login successful";
-    }
+		return "Login successful";
+	}
 }
